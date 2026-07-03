@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ms-alquileres
+  namespace: ms-alquileres
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ms-alquileres
+  template:
+    metadata:
+      labels:
+        app: ms-alquileres
+    spec:
+      containers:
+        - name: ms-alquileres
+          image: ms-alquileres:latest
+          ports:
+            - containerPort: 8082
+          env:
+            - name: SPRING_R2DBC_URL
+              value: "r2dbc:postgresql://ep-proud-frost-at2hkg9m-pooler.c-9.us-east-1.aws.neon.tech/alquileres?sslmode=require&channel_binding=require"
+            - name: SPRING_R2DBC_USERNAME
+              value: "neondb_owner"
+            - name: SPRING_R2DBC_PASSWORD
+              value: "npg_JVbPl1cSs4xA"
+            - name: CLIENTE_SERVICE_URL
+              value: "http://localhost:8080/api/clientes"
+            - name: VEHICULO_SERVICE_URL
+              value: "http://localhost:8081/api/vehiculos"

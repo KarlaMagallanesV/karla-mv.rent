@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: ms-alquileres
+  r2dbc:
+    url: r2dbc:postgresql://ep-proud-frost-at2hkg9m-pooler.c-9.us-east-1.aws.neon.tech/alquileres?sslmode=require&channel_binding=require
+    username: neondb_owner
+    password: npg_JVbPl1cSs4xA
+
+cliente:
+  service:
+    url: http://localhost:8080/api/clientes
+
+vehiculo:
+  service:
+    url: http://localhost:8081/api/vehiculos
+
+server:
+  port: 8082
